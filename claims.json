@@ -1,0 +1,179 @@
+{
+  "version": "1.0.0",
+  "status": "published",
+  "publication_date": "2026-12-25",
+  "title": "Spare sensors for switching between the two minimum identifying codes of an even cycle",
+  "model": "The cycle C_2m has fixed labels 0,...,2m-1 read modulo 2m. A sensor at u is seen from u and its two neighbors. The signature of v is the set of labels of sensors in {v-1,v,v+1}. A placement is an identifying code when all signatures are nonempty and pairwise different. A route starts exactly at the set E of all even labels and ends exactly at the set O of all odd labels. Each move adds or removes one sensor. Every placement on the route, both ends included, is an identifying code. Labels may be used again. With k spare sensors, no placement has more than m+k sensors.",
+  "domain": "All integers m >= 3 unless a claim states a narrower range.",
+  "values": {
+    "spare": [
+      {"from": 3, "to": 3, "b": 2},
+      {"from": 4, "to": 8, "b": 3},
+      {"from": 9, "to": null, "b": 4}
+    ],
+    "moves_per_m": 2
+  },
+  "claims": [
+    {
+      "id": "T",
+      "subject": "Least number of spare sensors and shortest length at that number",
+      "assumptions": "m >= 3. The least number b(m) is taken over all routes of every finite length, with labels allowed to be used again. The length l(m) is the least number of moves among routes with at most m+b(m) sensors.",
+      "conclusion": "b(3)=2, b(m)=3 for 4 <= m <= 8, b(m)=4 for m >= 9, and l(m)=2m for all m >= 3.",
+      "locations": ["paper.tex#sec:T"],
+      "basis": ["paper proof", "Lean"],
+      "lean": [{"file": "formal/Optimum.lean", "name": "cycleOptimum"}],
+      "evidence_files": ["paper.tex", "formal/README.md", "formal/Gate.lean", "formal/Optimum.lean", "formal/Consumer.lean"],
+      "reproduce": "Read sections 3 to 6 of the paper. Run bash formal/verify.sh with Lean 4.35.0."
+    },
+    {
+      "id": "E",
+      "subject": "Local test and endpoints",
+      "assumptions": "m >= 3.",
+      "conclusion": "A placement is an identifying code exactly when it meets every cyclic triple {v-1,v,v+1} and every pair {v,v+3}. E and O pass the test and have the minimum size m. On C_4 neither E nor O is an identifying code.",
+      "locations": ["paper.tex#sec:E"],
+      "basis": ["paper proof", "finite replay for C_4"],
+      "lean": [],
+      "evidence_files": ["paper.tex", "replay/run.py", "replay/summary.json"],
+      "reproduce": "The test is Lemma 2 of Chen, Lu and Miao at radius one. The size agrees with Theorems 9 and 10 of Bertrand et al. The equivalence is proved on paper. The Lean files prove the consequences they use directly from the signatures."
+    },
+    {
+      "id": "C",
+      "subject": "Only two minimum codes",
+      "assumptions": "m >= 3.",
+      "conclusion": "E and O are the only identifying codes of size m.",
+      "locations": ["paper.tex#sec:C"],
+      "basis": ["paper proof"],
+      "lean": [],
+      "evidence_files": ["paper.tex"],
+      "reproduce": "Count sensors over the 2m indexed pairs, then follow the resulting relation in steps of three. Not formalized."
+    },
+    {
+      "id": "F",
+      "subject": "First removal of an even label",
+      "assumptions": "Any route with m >= 3, at the first move that removes an even label.",
+      "conclusion": "Just before the move there are at least m+2 sensors when m=3 and at least m+3 when m >= 4.",
+      "locations": ["paper.tex#sec:F"],
+      "basis": ["paper proof", "Lean"],
+      "lean": [
+        {"file": "formal/FirstRemoval.lean", "name": "first_removal"},
+        {"file": "formal/SmallLower.lean", "name": "route_peak"},
+        {"file": "formal/Gate.lean", "name": "six_peak_lower"}
+      ],
+      "evidence_files": ["paper.tex", "formal/FirstRemoval.lean", "formal/SmallLower.lean", "formal/Gate.lean"],
+      "reproduce": "Apply the three hole conditions immediately after the move and count the same odd labels one move earlier. In Lean, first_removal states this count. The other two theorems give the resulting bound on the spare number."
+    },
+    {
+      "id": "H",
+      "subject": "Three-hole lemma",
+      "assumptions": "m >= 9 and an identifying code with exactly three even labels missing.",
+      "conclusion": "The code contains at least six odd labels. The range m >= 9 cannot be extended to m=8.",
+      "locations": ["paper.tex#sec:H"],
+      "basis": ["paper proof", "Lean", "finite replay for the example at m=8"],
+      "lean": [
+        {"file": "formal/ThreeHoleStatic.lean", "name": "threeHoleStatic"},
+        {"file": "formal/Attack.lean", "name": "belowThreshold"}
+      ],
+      "evidence_files": ["paper.tex", "formal/ThreeHoleStatic.lean", "formal/Geometry.lean", "formal/Local.lean", "formal/Attack.lean", "replay/summary.json"],
+      "reproduce": "Split by the cyclic gaps between the holes. For m=8 replay the C_16 route to its eighth move."
+    },
+    {
+      "id": "B",
+      "subject": "Four spare sensors are necessary for m >= 9",
+      "assumptions": "Any route of any finite length with m >= 9.",
+      "conclusion": "Just before the first placement with three even labels missing there are at least m+4 sensors.",
+      "locations": ["paper.tex#sec:B"],
+      "basis": ["paper proof", "Lean"],
+      "lean": [
+        {"file": "formal/Gate.lean", "name": "first_three_holes"},
+        {"file": "formal/ThreeHoleStatic.lean", "name": "threeHoleStatic"},
+        {"file": "formal/ThreeHoleLift.lean", "name": "first_three_capacity"},
+        {"file": "formal/Integrated.lean", "name": "pathLowerBound"},
+        {"file": "formal/Lower.lean", "name": "large_peak"}
+      ],
+      "evidence_files": ["paper.tex", "formal/Gate.lean", "formal/ThreeHoleStatic.lean", "formal/ThreeHoleLift.lean", "formal/Integrated.lean", "formal/Lower.lean"],
+      "reproduce": "The number of missing even labels changes by at most one per move. Apply H to the first placement with three of them missing. In Lean, first_three_capacity states the count just before that move and takes the three-hole lemma as a hypothesis, which threeHoleStatic supplies."
+    },
+    {
+      "id": "W",
+      "subject": "Routes on C_6 to C_16",
+      "assumptions": "3 <= m <= 8 and the six printed sequences.",
+      "conclusion": "Each sequence goes from E to O in 2m moves through identifying codes. The largest placement has m+2 sensors for m=3 and m+3 for 4 <= m <= 8.",
+      "locations": ["paper.tex#sec:W"],
+      "basis": ["finite replay", "Lean"],
+      "lean": [
+        {"file": "formal/Gate.lean", "name": "six_path"},
+        {"file": "formal/SmallRoute.lean", "name": "path4"},
+        {"file": "formal/SmallRoute.lean", "name": "path5"},
+        {"file": "formal/SmallRoute.lean", "name": "path6"},
+        {"file": "formal/SmallRoute.lean", "name": "path7"},
+        {"file": "formal/SmallRoute.lean", "name": "path8"},
+        {"file": "formal/SmallRoute.lean", "name": "small_route"}
+      ],
+      "evidence_files": ["paper.tex", "replay/routes.json", "replay/run.py", "replay/summary.json", "formal/Gate.lean", "formal/Prefixes.lean", "formal/SmallRoute.lean"],
+      "reproduce": "Run python3 -B check_packet.py. It replays the printed sequences, records the largest size and compares the placements with those in the Lean files. The Lean theorems state that a route exists within the capacity. path4 to path8 name the placements, and for m=3 they are private to Gate.lean."
+    },
+    {
+      "id": "U",
+      "subject": "A route on every longer even cycle",
+      "assumptions": "m >= 9 and the sequence defined in section 5.",
+      "conclusion": "The sequence goes from E to O in 2m moves through identifying codes. Its largest placement has m+4 sensors, first reached at move 4. Other routes with the same length and maximum exist because the last three removals can be made in any order.",
+      "locations": ["paper.tex#sec:U"],
+      "basis": ["paper proof", "Lean", "finite replay for 9 <= m <= 32"],
+      "lean": [
+        {"file": "formal/Moves.lean", "name": "endpointsMoves"},
+        {"file": "formal/Signatures.lean", "name": "identifiesAt"},
+        {"file": "formal/Capacity.lean", "name": "capacity"},
+        {"file": "formal/Capacity.lean", "name": "capacity_at_four"},
+        {"file": "formal/LargeRoute.lean", "name": "largePath"}
+      ],
+      "evidence_files": ["paper.tex", "replay/run.py", "replay/summary.json", "formal/LargeSchedule.lean", "formal/Moves.lean", "formal/Signatures.lean", "formal/Capacity.lean", "formal/LargeRoute.lean"],
+      "reproduce": "Follow the formulas for the time of each label. Lean states the capacity at every time and the value m+4 at move 4. That the maximum is not reached earlier follows on paper from the sizes m+1, m+2 and m+3 after the first three moves. For the observation about other orders, Section 5 shows that every placement during the final three removals contains O. Adding sensors preserves identification by Section 2. This observation is on paper only. The replay checks the stated order for a finite range."
+    },
+    {
+      "id": "D",
+      "subject": "Length lower bound",
+      "assumptions": "m >= 3 and any capacity.",
+      "conclusion": "Every route has at least 2m moves.",
+      "locations": ["paper.tex#sec:D"],
+      "basis": ["paper proof", "Lean"],
+      "lean": [
+        {"file": "formal/Gate.lean", "name": "length_lower"},
+        {"file": "formal/Lower.lean", "name": "route_length_lower"}
+      ],
+      "evidence_files": ["paper.tex", "formal/Gate.lean", "formal/Lower.lean"],
+      "reproduce": "Every label lies in the symmetric difference of E and O and must change an odd number of times."
+    },
+    {
+      "id": "K",
+      "subject": "One spare sensor is not enough",
+      "assumptions": "m >= 3.",
+      "conclusion": "No route exists with at most m+1 sensors. This follows from known arguments and is not presented as new. Honkala, Hudry and Lobstein state the case of C_6.",
+      "locations": ["paper.tex#sec:K"],
+      "basis": ["known argument", "paper proof"],
+      "lean": [],
+      "evidence_files": ["paper.tex"],
+      "reproduce": "Pair the moves into exchanges between codes of size m and use C. See also Proposition 2.44 of Curtis, Flagg and Hogben. The argument is on paper. The statement alone also follows from T."
+    },
+    {
+      "id": "N",
+      "subject": "Range of the literature search",
+      "assumptions": "Indexes and versions listed in section 7, consulted on 3, 4, 14 and 22 December 2026.",
+      "conclusion": "No earlier result giving both the least total capacity and the shortest length at that capacity between these two endpoints for all m >= 3 was found in the range consulted. The published text of Gravier, Moncel and Semri (2006) remains unverified. The project checked the static cycle results and proofs in Section 3.3 of Moncel's thesis.",
+      "locations": ["paper.tex#sec:N"],
+      "basis": ["literature search"],
+      "lean": [],
+      "evidence_files": ["paper.tex", "VERIFICATION-RECORD.md"],
+      "reproduce": "Repeat the searches named in section 7. Index contents change with time."
+    }
+  ],
+  "not_claimed": [
+    "Priority or exhaustive coverage of the literature.",
+    "Uniqueness of the routes or a count of shortest routes.",
+    "Connectivity of the graph of all identifying codes under a capacity, other endpoints, odd cycles or larger radii.",
+    "A Lean proof of the local test as an equivalence, of the statement that E and O are the only minimum codes, or of the comparison with earlier work."
+  ],
+  "remaining_obligations": [
+    "The published text of Gravier, Moncel and Semri (2006) remains to be read.",
+    "No external peer review has taken place."
+  ]
+}

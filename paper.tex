@@ -1,0 +1,355 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,allcolors=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Spare sensors for switching between the two minimum identifying codes of an even cycle},
+ pdfauthor={Tatsuhiko Takimoto}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{\Large\bfseries Spare sensors for switching between\\ the two minimum identifying codes of an even cycle}
+\author{Tatsuhiko Takimoto}
+\date{\normalsize Version 1.0.0 \quad 25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sensors stand on every other vertex of an even cycle, and we want to move them to the opposite alternating placement.
+A vertex is identified by the set of labels of the sensors at itself and its two neighbors.
+Each move adds or removes one sensor, and identification must hold throughout.
+The least number of spare sensors is 2 on the cycle of length 6, 3 on the even cycles of lengths 8 to 16, and 4 on every even cycle of length 18 or more.
+The last threshold comes from the move after which three of the original positions are empty at the same time for the first time.
+Counting the opposite positions that must be occupied right after this move bounds the number of sensors right before it.
+The argument applies to every route, including routes that use a vertex again.
+With the least number of spare sensors on each cycle, the switch can be completed in as many moves as the cycle has vertices, and no route is shorter.
+\end{abstract}
+
+\section{The problem and the theorem}
+Label the vertices of the simple cycle $C_{2m}$ in cyclic order by $0,1,\ldots,2m-1$ and keep these labels fixed throughout.
+Labels are read modulo $2m$. Let $C$ be the set of vertices that carry a sensor.
+The closed neighborhood and the signature of a vertex $v$ are
+\[
+ N[v]=\{v-1,v,v+1\},\qquad I_C(v)=N[v]\cap C .
+\]
+The set $C$ is an \emph{identifying code} if every signature is nonempty and any two different vertices have different signatures.
+
+Write $e_j=2j$ for the even vertices and $o_j=2j+1$ for the odd ones, with the index $j$ read modulo $m$.
+Let $E$ be the set of all even vertices and $O$ the set of all odd vertices.
+A \emph{route} is a finite sequence $C_0,\ldots,C_L$ with $C_0=E$ and $C_L=O$ in which $C_t$ is an identifying code at every time, both ends included.
+One move adds or removes one sensor, that is, $|C_t\triangle C_{t+1}|=1$ for $0\le t<L$.
+A sensor may be placed again at a vertex from which one was removed.
+
+For a nonnegative integer $k$, a route can be carried out with $k$ spare sensors, or total capacity $m+k$, if $|C_t|\le m+k$ at every time.
+Let $b(m)$ be the least number of spare sensors over all routes, with no restriction on their length.
+Then let $\ell(m)$ be the least number of moves among the routes of total capacity $m+b(m)$.
+
+\begin{theorem}\label{sec:T}
+For every integer $m\ge3$,
+% begin theorem
+\[
+ b(m)=
+ \begin{cases}
+ 2 & (m=3),\\
+ 3 & (4\le m\le8),\\
+ 4 & (m\ge9),
+ \end{cases}
+ \qquad \ell(m)=2m.
+\]
+% end theorem
+\end{theorem}
+
+Honkala, Hudry and Lobstein \cite[p.~6]{hhl} already state that one spare sensor is not enough to switch between the two alternating placements on $C_6$.
+We ask how many are enough.
+Section~\ref{sec:lower} gives a lower bound for arbitrary routes.
+Sections~\ref{sec:W} and~\ref{sec:U} attain it while changing each label exactly once.
+
+\section{A test on closed neighborhoods and the two endpoints}\label{sec:E}
+On $C_4$ with $E$ occupied, the centers $1$ and $3$ both have signature $\{0,2\}$.
+With $O$ occupied, the centers $0$ and $2$ both see $\{1,3\}$.
+Neither endpoint qualifies, so we assume $m\ge3$ from here on.
+
+\paragraph{Local test.}
+A set is an identifying code if and only if it contains at least one vertex of every cyclic triple $N[v]$ and at least one vertex of every pair $P_v=\{v,v+3\}$.
+This is the case of radius one in Lemma~2 of Chen, Lu and Miao \cite{clm}.
+
+The condition on triples says that signatures are nonempty.
+Two centers are separated exactly when the symmetric difference of their closed neighborhoods contains a sensor.
+For the adjacent centers $v+1,v+2$ this symmetric difference is $P_v$.
+For the centers $v,v+2$ at distance two it contains $P_{v-1}$.
+At distance three or more the closed neighborhoods are disjoint, so nonempty signatures cannot agree.
+This proves the equivalence.
+The conditions also survive the addition of a sensor.
+
+Both $E$ and $O$ pass the test.
+Each of the $m$ disjoint pairs $\{e_j,o_{j+1}\}=P_{2j}$ needs a sensor, so both endpoints have minimum size.
+This minimum $m$ agrees with the static value in Theorems~9 and~10 of Bertrand et al.\ \cite{bchl}.
+
+\paragraph{The minimum codes.}\label{sec:C}
+There are no other minimum codes.
+Let $|C|=m$ and count sensors over the $2m$ pairs $P_v$, distinguished by their index $v$.
+Each sensor is counted twice, for a total of $2m$, so each pair contains exactly one sensor.
+The membership bits $x_v$ therefore satisfy $x_{v+3}=1-x_v$.
+If $3\nmid m$, steps of three visit every vertex and the first bit determines the placement.
+If $3\mid m$, the placement repeats a block of six bits formed by the first three bits followed by their complements.
+Apart from the two alternating placements, the six remaining choices are all cyclic shifts of $000111$, which has an empty triple.
+
+\section{Sensors needed just before a removal}\label{sec:lower}
+An even vertex without a sensor is called a \emph{hole}.
+Let $H=\{j:e_j\notin C\}$ be the set of indices of holes and $S=\{j:o_j\in C\}$ the set of indices of occupied odd vertices.
+There are $m-|H|+|S|$ sensors.
+At a hole, the conditions of Section~\ref{sec:E} become the following three.
+\begin{enumerate}
+\item If $h\in H$, then $h-2,h+1\in S$. The two pairs at distance three that contain the hole $e_h$ must be met by their odd vertices.
+\item If $h\in H$, then $\{h-1,h\}\cap S\ne\varnothing$. This covers the center $e_h$.
+\item If $h,h+1\in H$, then $h\in S$. The odd center $o_h$ between two holes must be covered by itself.
+\end{enumerate}
+All other pairs and triples contain an occupied even vertex, so these conditions are also sufficient.
+
+\paragraph{The first removal of an even vertex.}\label{sec:F}
+Take the first move of a route that removes an even vertex, and call this vertex $e_h$.
+The two indices required by condition~1 right after the move coincide when $m=3$ and are different when $m\ge4$.
+In both cases they are disjoint from the two choices in condition~2.
+Hence at least two odd vertices are occupied when $m=3$ and at least three when $m\ge4$.
+Right before the move these odd vertices are present together with all the even ones.
+This gives the lower bounds $m+2$ and $m+3$ on the capacity, respectively.
+
+\begin{lemma}[Three holes]\label{sec:H}
+For $m\ge9$, an identifying code with exactly three holes contains at least six odd vertices.
+\end{lemma}
+
+\begin{proof}
+Take the indices of the three holes in cyclic order and let $a,b,c$ be the positive gaps from each to the next. Their sum is $m$.
+If every gap is at most $3$, then $m=9$ and all three equal $3$.
+Measured from the first hole, the holes are at $0,3,6$.
+Condition~1 requires the indices $1,4,7$.
+The three pairs $\{-1,0\},\{2,3\},\{5,6\}$ of condition~2 are disjoint from each other and from those three indices, so at least six odd vertices are needed.
+
+Otherwise choose a gap of length at least $4$ as $c$ and measure from the hole right after it, so that the holes are $0,a,a+b$.
+Only the origin used for counting has changed.
+Every index in the three conditions lies in the integer interval $[-2,a+b+1]$.
+This interval contains $a+b+4\le m$ integers, so different integers in it remain different modulo $m$.
+
+The six indices $h-2,h+1$ of condition~1 have a coincidence only when two holes differ by $3$.
+The possible differences are $a$, $b$ and $a+b$.
+\begin{itemize}
+\item If none of them is $3$, there are already six indices.
+\item If $a=3$, the first two holes require $-2,1,4$ and the last one requires $b+1,b+4$.
+ When $b\ne3$ these are five indices, and condition~2 requires one more from $\{-1,0\}$.
+ When $b=3$ there are the four indices $-2,1,4,7$, and one more is required from each of $\{-1,0\}$ and $\{5,6\}$.
+\item If $b=3$ and $a\ne3$, condition~1 gives the five indices $-2,1,a-2,a+1,a+4$.
+ The pair $\{a+2,a+3\}$ that covers the last hole provides one more.
+\item If $a+b=3$, the holes are $0,1,3$ or $0,2,3$.
+ The five indices of condition~1 are $\{-2,-1,1,2,4\}$ and $\{-2,0,1,3,4\}$, respectively.
+ They miss the index required by condition~3, which is $0$ in the first case and $2$ in the second.
+\end{itemize}
+In every case there are at least six different odd indices.
+\end{proof}
+
+\paragraph{The move that creates three holes.}\label{sec:B}
+The number of holes is $0$ at $E$ and $m$ at $O$, and it changes by at most one in a move.
+Let $t$ be the first time at which there are three holes.
+Then $C_{t-1}$ has two holes and the move removes one even vertex.
+For $m\ge9$ Lemma~\ref{sec:H} applies to $C_t$, and the odd vertices counted there were already present one move earlier.
+Therefore
+\[
+ m+k\ \ge\ |C_{t-1}|\ \ge\ (m-2)+6=m+4 .
+\]
+The count concerns even vertices that are empty at the same time.
+However often vertices are emptied and filled again before, the route passes through this move.
+
+\section{Routes on the cycles of length 6 to 16}\label{sec:W}
+We write $+v$ for placing a sensor at the vertex labeled $v$ and $-v$ for removing one from it.
+In particular $-0$ removes the sensor at vertex $0$.
+Start from $E$ on each cycle and proceed in the following order.
+
+% begin routes
+\begin{itemize}
+\item[$C_{6}$] $+1\ {+3}\ {-0}\ {+5}\ {-2}\ {-4}$
+\item[$C_{8}$] $+1\ {+3}\ {+5}\ {-0}\ {+7}\ {-2}\ {-4}\ {-6}$
+\item[$C_{10}$] $+1\ {+3}\ {+7}\ {-0}\ {-4}\ {+5}\ {+9}\ {-2}\ {-6}\ {-8}$
+\item[$C_{12}$] $+1\ {+3}\ {+7}\ {-4}\ {+9}\ {-0}\ {+5}\ {-6}\ {+11}\ {-2}\ {-8}\ {-10}$
+\item[$C_{14}$] $+1\ {+3}\ {+7}\ {-4}\ {+11}\ {-0}\ {+5}\ {-8}\ {+9}\ {-6}\ {+13}\ {-2}\ {-10}\ {-12}$
+\item[$C_{16}$] $+1\ {+3}\ {+7}\ {-4}\ {+13}\ {-0}\ {+9}\ {-10}\ {+5}\ {-6}\ {+11}\ {-8}\ {+15}\ {-2}\ {-12}\ {-14}$
+\end{itemize}
+% end routes
+
+Each sequence contains every label once, places sensors only at empty vertices and removes them only from occupied ones. It ends at $O$.
+On $C_6$, for example, the first removal, at vertex $0$, leaves $H=\{0\}$ and $S=\{0,1\}$.
+Modulo $3$ the two indices in condition~1 both equal $1$, and the index $0$ satisfies condition~2.
+The next move completes the odd vertices.
+
+The six sequences can be checked directly.
+Start with $C=E$. At the initial time and after each operation, form
+\[
+ T=\{\,C\cap\{v-1,v,v+1\}:0\le v<2m\,\}
+\]
+and check that $\varnothing\notin T$ and $|T|=2m$, and record $|C|$.
+Before an operation $+v$ check that $v\notin C$, before $-v$ check that $v\in C$, and then replace $C$ by $C\triangle\{v\}$.
+Finally check that $C=O$.
+Both signature conditions hold at every time in all six sequences.
+The largest number of sensors is $m+2$ on $C_6$ and $m+3$ on the other five cycles.
+This equals the lower bound from the first removal of an even vertex in Section~\ref{sec:lower}.
+
+% begin boundary
+On the boundary cycle $C_{16}$, right after the eighth move the even vertices $0,4,10$ are empty and the occupied odd vertices are the five vertices $1,3,7,9,13$.
+% end boundary
+This placement is a counterexample to the three-hole lemma if its hypothesis is weakened to $m\ge8$.
+
+\section{Routes on the cycles of length 18 or more}\label{sec:U}
+For $m\ge9$ we show that a route of total capacity $m+4$ exists by specifying one in the original labels.
+Starting from $E$, proceed as follows.
+\begin{enumerate}
+\item Place sensors by $+1,+3,+5$.
+\item For $i=2,\ldots,m-2$ in increasing order, make the two moves $+(2i+3),\ -(2i)$.
+\item Remove sensors by $-0,\ -2,\ -(2m-2)$.
+\end{enumerate}
+
+\paragraph{Moves and endpoints.}
+The odd vertex $o_j$ is filled at time $j+1$ for $j=0,1,2$ and at time $2j-2$ for $3\le j\le m-1$.
+The even vertex $e_j$ is emptied at time $2j+1$ for $2\le j\le m-2$, and at times $2m-2$, $2m-1$, $2m$ for $j=0,1,m-1$, respectively.
+The placement at time $t$ consists of the odd vertices filled at time $t$ or earlier and the even vertices emptied after time $t$.
+Every odd and every even index is used once, and each move from the first to the $2m$-th has exactly one operation.
+Hence the sequence starts at $E$ at time $0$, changes one vertex at a time and reaches $O$ after $3+2(m-3)+3=2m$ moves.
+
+\paragraph{Identification at every time.}
+Placing a sensor preserves identification by Section~\ref{sec:E}, so it is enough to look right after each removal.
+Right after $e_i$ is emptied in the loop,
+\[
+ H=\{2,\ldots,i\},\qquad S=\{0,\ldots,i+1\}.
+\]
+For each hole $h$ all of $h-2,h-1,h,h+1$ lie in $S$.
+Indeed $2\le h\le i\le m-2$, so this range does not wrap around, and no two neighboring holes lie across $m-1$ and $0$.
+The three conditions of Section~\ref{sec:lower} therefore hold.
+After the last pass through the loop all odd vertices are occupied, and the placement contains the identifying code $O$ during the three final removals.
+
+\paragraph{Capacity.}
+The first three moves raise the number of sensors beyond $m$ from $0$ to $3$.
+In each pass through the loop this number is $4$ after the placement and $3$ after the removal.
+The three final removals bring it to $2$, $1$ and $0$.
+The maximum $m+4$ is reached at the fourth move, $+7$.
+This route attains the lower bound obtained from three holes in Section~\ref{sec:lower}.
+
+\section{Shortest length at the least capacity}\label{sec:D}
+When single vertices are added or removed, every label in the symmetric difference of the endpoints must change an odd number of times.
+Hence $L\ge|E\triangle O|=2m$ at any capacity.
+Each of the routes in Sections~\ref{sec:W} and~\ref{sec:U} changes every label once at the least capacity for its cycle, so the same routes attain this bound on the length.
+This completes the proof of the theorem.\hfill$\square$
+
+\section{Relation to earlier work}
+\paragraph{Reconfiguration of identifying codes.}
+Honkala, Hudry and Lobstein \cite[pp.~5--6]{hhl} join minimum identifying codes that differ by one exchange, and discuss the procedure that first adds a vertex so that identification is preserved.
+Their two codes on $C_6$ on p.~6 are the endpoints $\{0,2,4\}$ and $\{1,3,5\}$ used here, and one spare sensor does not connect them.
+Mynhardt and Teshima \cite[Section~2]{mt} also ask what can be reached, and in how many steps, while identification is preserved.
+Their step slides a sensor to an adjacent vertex and keeps the minimum size.
+Two public research records in SCOPE2026 study slides and exchanges between minimum codes on cycles \cite{sc} and exchanges at fixed sizes on the Pappus graph \cite{sp}.
+Here additions and removals are counted separately, and the size may grow up to the total capacity in between.
+
+\paragraph{Domination on cycles.}
+For total domination, every vertex must have a neighbor in the set.
+Let $d_0(G)$ be the least threshold such that, for every $k\ge d_0(G)$, all total dominating sets of size at most $k$ are connected by single additions and removals within that bound.
+Write $\Gamma_t(G)$ for the largest size of an inclusion-minimal total dominating set.
+Alikhani, Fatehi and Mynhardt \cite[Theorem~3.9]{afm} proved that $d_0(C_n)=\Gamma_t(C_n)+1$ except at $n=8$, where the increment is two.
+For $n=4q\ge8$, their Lemma~3.7 and its proof show that distinct minimum total dominating sets cannot reach each other with one spare vertex, but can with two.
+Our alternating endpoints are identifying codes. Neither is a total dominating set, since each occupied vertex has no occupied neighbor.
+
+For ordinary domination alone, the switch from $E$ to $O$ needs only one spare sensor.
+For $j=0,\ldots,m-1$ in order, add $o_j$ and remove $e_j$.
+Each pair $\{e_j,o_j\}$ always contains a sensor and thus covers both its vertices.
+Haas and Seyffarth \cite[Theorem~7]{hs} proved a general connectivity result for ordinary domination on nontrivial bipartite graphs, with capacity $\Gamma(G)+1$, where $\Gamma(G)$ is the largest size of a minimal dominating set.
+
+\paragraph{One spare sensor under identification.}\label{sec:K}
+For every $m\ge3$ it follows from known arguments that one spare sensor is not enough.
+For properties preserved by supersets, Proposition~2.44 of Curtis, Flagg and Hogben \cite{cfh} relates reachability between two given solutions of the same size by exchanges to reachability by single additions and removals with capacity larger by one.
+On this cycle there is a direct argument.
+A route of capacity $m+1$ alternates between sizes $m$ and $m+1$ because $m$ is the minimum.
+Every two moves either return to the same code or make one exchange.
+Conversely, an exchange can be carried out by adding a vertex first.
+By Section~\ref{sec:E} there are only two minimum codes, and their symmetric difference has $2m>2$ elements, so no exchange joins them.
+Given this setting and this obstruction, the theorem determines where the number of spare sensors changes between $2$, $3$ and $4$ and the distance at each least capacity.
+
+\paragraph{Static values and coverings.}
+Theorem~9 of Bertrand et al.\ \cite[Section~4.1]{bchl} gives the lower bound $\lceil n/2\rceil$ for radius $r\ge1$ and length $n\ge2r+2$.
+Their Theorem~10 gives the upper bound from alternating placements for even $n\ge2r+4$.
+For $r=1$ the latter range starts at $C_6$.
+The abstract of Gravier, Moncel and Semri \cite{gms} also attributes the even case to \cite{bchl}.
+Junnila and Laihonen \cite[Theorem~2.1]{jl} restate a lower bound as Theorem~1 of \cite{gms}.
+For $r=1$, $n=2m\ge6$ and $d=\gcd(3,2m)$ it equals $d\lceil m/d\rceil=m$, because $d$ divides $m$.
+
+The view of Section~\ref{sec:E}, in which all closed neighborhoods and their symmetric differences must be covered, corresponds to the identifying code matrix of Argiroffo et al.\ \cite[(5), (6)]{abl}.
+Minimizing the maximum size while two given coverings are joined by single additions and removals corresponds to the objective, before normalization, in Hirahara and Ohsaka \cite[Section~4.2]{ho}.
+What is needed here are coverings that keep both domination and separation at every stage.
+
+\paragraph{Range of the search.}\label{sec:N}
+On 3 December 2026 (UTC) we searched OpenAlex, Semantic Scholar, OpenCitations and Crossref for reconfiguration of identifying codes, reconfiguration of set covers, and works citing \cite{hhl,mt,cfh}, and we checked the relevant passages in the versions listed below.
+On 4 December (UTC) we read the abstract of \cite{gms} in ISTEX.
+On 14 December we also looked at the titles of works citing \cite{gms} in OpenAlex.
+On 22 December we extended the search to arXiv and further citation records in OpenAlex, including work on reconfiguration under domination and total domination.
+We have not verified the published text of \cite{gms}.
+The project literature review of 22 December reports checking the cycle results attributed to that paper and their proofs in Section~3.3 of J. Moncel's 2005 doctoral thesis.
+That section deals with the minimum size of a single code and gives no routes between codes.
+In the range we consulted we found no result that gives, for all $m\ge3$, both the least total capacity between these two endpoints and the shortest length at that capacity.
+
+\section{Scope of the proofs and use of AI}\label{sec:scope}
+The theorem \texttt{cycleOptimum}, formalized in Lean 4.35.0, assumes only $m\ge3$.
+It combines the existence of a route with the stated spare number and length, the lower bound on the spare number over all routes of arbitrary length, and the lower bound on the length at that spare number.
+For the sequence of placements defined by the times in Section~\ref{sec:U}, the formalization proves the endpoints, the single changes, and identification and capacity at every time.
+Independent checks within the project covered the six sequences of Section~\ref{sec:W} in the original labels and the moves, endpoints and signatures in Section~\ref{sec:U}.
+The replay distributed with this article covers $9\le m\le32$ for the sequence of Section~\ref{sec:U}.
+That there are only two minimum codes rests on the count in Section~\ref{sec:E}, which is proved on paper only, as are the local test as an equivalence and the comparison in Section~\ref{sec:K}.
+The file \texttt{VERIFICATION-RECORD.md} distributed with this article records the checks.
+
+Generative AI was used in constructing and checking the proofs, in the formalization, in replaying the finite sequences, in organizing the literature records and in writing.
+Claude prepared the English edition and reran the Lean check. Codex revised the text and checked the typeset article.
+The manuscript has had no external peer review. The author takes responsibility for the accuracy of the text and for the decision to publish.
+
+\begin{thebibliography}{99}
+\bibitem{hhl} I. Honkala, O. Hudry and A. Lobstein.
+\emph{On the ensemble of optimal identifying codes in a twin-free graph}.
+\href{https://www.utupub.fi/server/api/core/bitstreams/2fec3a55-8dda-43e3-a8fd-540826973b9d/content}{Author manuscript of 7 May 2015}, Section~1, pp.~5--6, Lemma~5.
+\href{https://doi.org/10.1007/s12095-015-0148-3}{Cryptography and Communications 8 (2016), 139--153}.
+\bibitem{clm} C. Chen, C. Lu and Z. Miao.
+\emph{Identifying codes and locating-dominating sets on paths and cycles}.
+\href{https://arxiv.org/pdf/0908.2750v1}{arXiv:0908.2750v1} (2009), Section~2, p.~3, Lemma~2.
+\bibitem{bchl} N. Bertrand, I. Charon, O. Hudry and A. Lobstein.
+\emph{Identifying and locating-dominating codes on chains and cycles}.
+European Journal of Combinatorics 25 (2004), 969--987.
+\href{https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/BCHL-ejc04.pdf}{Published version}, Section~4.1, pp.~980--981, Theorems~9 and~10.
+\bibitem{mt} C. M. Mynhardt and L. E. Teshima.
+\emph{A note on some variations of the $\gamma$-graph}.
+\href{https://arxiv.org/pdf/1707.02039v1}{arXiv:1707.02039v1} (2017), Section~2, pp.~3--4.
+\bibitem{cfh} B. Curtis, M. Flagg and L. Hogben.
+\emph{TAR reconfiguration for vertex set parameters}.
+\href{https://arxiv.org/pdf/2406.05509v2}{arXiv:2406.05509v2} (2025), Section~2.5, p.~16, Definition~2.43 and Proposition~2.44.
+\bibitem{gms} S. Gravier, J. Moncel and A. Semri.
+\emph{Identifying codes of cycles}.
+\href{https://doi.org/10.1016/j.ejc.2004.09.005}{European Journal of Combinatorics 27 (2006), 767--776}.
+\href{https://api.istex.fr/document/4E785C64C216AEE6B022D525B307495EDE7BF877}{Bibliographic record and abstract in ISTEX}. Published text not verified.
+\bibitem{jl} V. Junnila and T. Laihonen.
+\emph{Optimal identifying codes in cycles and paths}.
+Graphs and Combinatorics 28 (2012), 469--481.
+\href{https://www.utupub.fi/server/api/core/bitstreams/8fdf7c98-9661-4c55-a242-249219565eae/content}{Final author manuscript}, Section~2, p.~3, Theorem~2.1.
+\bibitem{abl} G. R. Argiroffo, S. M. Bianchi, Y. P. Lucarini and A. K. Wagler.
+\emph{Polyhedra associated with identifying codes in graphs}.
+Discrete Applied Mathematics 245 (2018), 16--27, \href{https://doi.org/10.1016/j.dam.2017.06.005}{doi:10.1016/j.dam.2017.06.005}.
+\href{https://ri.conicet.gov.ar/server/api/core/bitstreams/0d838073-2c97-4912-8519-fccefb7a1c5a/content}{Published version}, Section~1, p.~17, and Section~3, pp.~19--20, (5) and (6).
+\bibitem{ho} S. Hirahara and N. Ohsaka.
+\emph{Optimal PSPACE-hardness of Approximating Set Cover Reconfiguration}.
+\href{https://arxiv.org/pdf/2402.12645v1}{arXiv:2402.12645v1} (2024), Section~4.2, p.~24, (4.8) and (4.9).
+\bibitem{afm} S. Alikhani, D. Fatehi and C. M. Mynhardt.
+\emph{On $k$-total dominating graphs}.
+\href{https://ajc.maths.uq.edu.au/pdf/73/ajc_v73_p313.pdf}{Australasian Journal of Combinatorics 73(2) (2019), 313--333}.
+Lemma~3.7 and Theorem~3.9, pp.~323--324, and proof of Lemma~3.7, pp.~330--331.
+\bibitem{hs} R. Haas and K. Seyffarth.
+\emph{The $k$-dominating graph}.
+Graphs and Combinatorics 30 (2014), 609--617.
+\href{https://arxiv.org/pdf/1209.5138v2}{arXiv:1209.5138v2} (2013), Section~3, pp.~5--6, Theorem~7.
+\bibitem{sc} SCOPE2026.
+\href{https://github.com/SCOPE-Science/SCOPE2026/blob/a6b3197d2115a6e50d6e1288b906f51089e58c97/2026/11/08/the-first-mixed-mobility-of-minimum-identifying-codes-on-cycles--34a87656b6f7/RESULT.md}{\emph{The first mixed mobility of minimum identifying codes on cycles}}.
+Research record, 8 November 2026, Finding.
+\bibitem{sp} SCOPE2026.
+\href{https://github.com/SCOPE-Science/SCOPE2026/blob/fe900e3ba79886e03ac939c37811dcdb98e264c3/2026/10/19/a-single-extra-sensor-connects-identifying-codes-of-the-pappus-g--ed4f06df9ad3/RESULT.md}{\emph{A single extra sensor connects identifying codes of the Pappus graph}}.
+Research record, 19 October 2026, Finding.
+\end{thebibliography}
+\end{document}

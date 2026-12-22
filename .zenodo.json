@@ -1,0 +1,14 @@
+{
+  "title": "Spare sensors for switching between the two minimum identifying codes of an even cycle",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Takimoto, Tatsuhiko"
+    }
+  ],
+  "description": "Even cycles C_2m with m >= 3 and radius one. A route goes from the placement on all even labels to the placement on all odd labels, adds or removes one sensor per move, and consists of identifying codes at every time. Labels may be used again. The least number of spare sensors over m, taken over routes of every finite length, is 2 for m = 3, 3 for 4 <= m <= 8 and 4 for m >= 9. At that number the shortest route has 2m moves. Lean 4.35.0 proves the main theorem for all m >= 3, and all 31 files were type checked again for this edition on 22 December 2026 UTC. A Python replay from the definition of signatures covers the six printed routes with 72 placements and the general route for 9 <= m <= 32 with 1,008 placements. In the indexes and versions consulted on 3, 4, 14 and 22 December 2026, no earlier result giving both values for all m >= 3 was found. Honkala, Hudry and Lobstein already state that one spare sensor is not enough on C_6. No claim of priority, uniqueness of the routes, a count of shortest routes, or connectivity of the graph of all identifying codes. Other endpoints, odd cycles and larger radii are not treated. The local test as an equivalence, the statement that there are only two minimum codes and the comparison with earlier work are not formalized in Lean. The published text of Gravier, Moncel and Semri (2006) remains unverified. The project checked the cycle results in Moncel's thesis. A separate AI reader within the project reviewed the manuscript. There was no external peer review. Generative AI was used in the proofs, the formalization, the replay, the literature records and the writing. The author takes responsibility. The article and data use CC BY 4.0. Code and Lean use Apache-2.0.",
+  "license": "cc-by-4.0"
+}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Cite the article and identify the version of the supporting files used."
+title: "Spare sensors for switching between the two minimum identifying codes of an even cycle"
+version: "1.0.0"
+date-released: 2026-12-25
+authors:
+  - family-names: Takimoto
+    given-names: Tatsuhiko
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "Spare sensors for switching between the two minimum identifying codes of an even cycle"
+  authors:
+    - family-names: Takimoto
+      given-names: Tatsuhiko
+  license: CC-BY-4.0
+  notes: "Manuscript, version 1.0.0."
