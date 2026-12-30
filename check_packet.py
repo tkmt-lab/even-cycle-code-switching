@@ -114,7 +114,7 @@ def guide_table(rows):
 def check_claims(claims, files, tex):
     provenance = load(files["PROVENANCE.json"])
     for metadata in (claims, provenance, load(files[".zenodo.json"])):
-        require(metadata["version"] == "1.0.0" and metadata["publication_date"] == "2026-12-25",
+        require(metadata["version"] == "1.0.0" and metadata["publication_date"] == "2026-12-31",
                 "release version or date")
     require(claims["status"] == provenance["status"] == "published",
             "release status")

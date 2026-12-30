@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "status": "published",
-  "publication_date": "2026-12-25",
+  "publication_date": "2026-12-31",
   "title": "Spare sensors for switching between the two minimum identifying codes of an even cycle",
   "article": "English edition of the project's Japanese manuscript, with the same theorem, assumptions, ranges and numbers. The PDF was built from paper.tex.",
   "replay": "Written for this edition. It starts from the definition of a signature and uses the routes in replay/routes.json.",

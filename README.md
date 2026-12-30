@@ -1,6 +1,6 @@
 # Spare sensors for switching between the two minimum identifying codes of an even cycle
 
-**v1.0.0** · Publication date 2026-12-25 · [日本語](#日本語)
+**v1.0.0** · Publication date 2026-12-31 · [日本語](#日本語)
 
 Sensors on alternate vertices of an even cycle identify every vertex by the
 set of sensors at it and next to it. To switch to the opposite alternating
@@ -115,7 +115,7 @@ and [CITATION.cff](CITATION.cff).
 
 ### 偶閉路の二つの最小識別符号を切り替えるための予備センサー数
 
-v1.0.0、公開日 2026 年 12 月 25 日。 [論文 PDF](paper.pdf)
+v1.0.0、公開日 2026 年 12 月 31 日。 [論文 PDF](paper.pdf)
 
 偶閉路の一つおきの頂点に置いたセンサーを、反対の交互配置へ移します。
 各頂点は、自身と両隣にあるセンサーのラベル集合で識別されます。

@@ -7,7 +7,7 @@ results, Lean sources and replay are unchanged.
 
 | Finding | Response | Location |
 |---|---|---|
-| Major 1. Release information and review status | Set the edition to 1.0.0 dated 2026-12-25. Both languages distinguish the independent project reading from external peer review. The citation omits an unassigned article identifier. | `README.md:3,82–87,118,135–138`, `.zenodo.json:5–12`, `claims.json:2–4,175–178`, `CITATION.cff:5–6,18`, `CHANGELOG.md:1`, `PROVENANCE.json:2–6`, `paper.tex:15` |
+| Major 1. Release information and review status | Set the edition to 1.0.0 dated 2026-12-31. Both languages distinguish the independent project reading from external peer review. The citation omits an unassigned article identifier. | `README.md:3,82–87,118,135–138`, `.zenodo.json:5–12`, `claims.json:2–4,175–178`, `CITATION.cff:5–6,18`, `CHANGELOG.md:1`, `PROVENANCE.json:2–6`, `paper.tex:15` |
 | Minor 1. Incomplete reference | Added the title, volume and page range of Argiroffo, Bianchi, Lucarini and Wagler. | `paper.tex:333–336` |
 | Minor 2. Scope of replay | Specified 9 ≤ m ≤ 32 for the distributed Section 5 replay. The Lean statement covers every m ≥ 9 for that construction. | `paper.tex:295–300`, `VERIFICATION-RECORD.md:21` |
 | Minor 3. Bibliography | Supplied initials and years consistently. For preprints, the dates identify the cited versions. | `paper.tex:308–347` |

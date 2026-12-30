@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "status": "published",
-  "publication_date": "2026-12-25",
+  "publication_date": "2026-12-31",
   "title": "Spare sensors for switching between the two minimum identifying codes of an even cycle",
   "model": "The cycle C_2m has fixed labels 0,...,2m-1 read modulo 2m. A sensor at u is seen from u and its two neighbors. The signature of v is the set of labels of sensors in {v-1,v,v+1}. A placement is an identifying code when all signatures are nonempty and pairwise different. A route starts exactly at the set E of all even labels and ends exactly at the set O of all odd labels. Each move adds or removes one sensor. Every placement on the route, both ends included, is an identifying code. Labels may be used again. With k spare sensors, no placement has more than m+k sensors.",
   "domain": "All integers m >= 3 unless a claim states a narrower range.",
